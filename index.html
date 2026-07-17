@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="מדריך טיולי טבע משפחתיים לשבת 18.7.2026: מסלולים מוצלים, מים רדודים, מעיינות ופינות פיקניק מהשרון ועד באר שבע.">
+  <meta name="theme-color" content="#174f45">
+  <title>טיולי טבע למשפחה — שבת 18.7.2026</title>
+  <style>
+    :root {
+      --bg: #f5f3ed;
+      --paper: #fffdf8;
+      --ink: #18231f;
+      --muted: #607068;
+      --line: #d9ded8;
+      --forest: #174f45;
+      --forest-2: #276b5f;
+      --water: #1d6884;
+      --sand: #e8dec8;
+      --warning: #8a4f16;
+      --danger: #842f2f;
+      --ok: #276440;
+      --shadow: 0 16px 40px rgba(27, 52, 44, .08);
+      --radius: 18px;
+      font-family: Arial, "Noto Sans Hebrew", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.62; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+    .hero { color: #fff; background: var(--forest); padding: 52px 0 42px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; inset: auto -8% -80px auto; width: 420px; height: 210px; border-radius: 50%; background: rgba(108, 190, 174, .12); transform: rotate(-8deg); }
+    .eyebrow { margin: 0 0 8px; color: #b9ddd5; font-weight: 700; letter-spacing: .02em; }
+    h1 { margin: 0; max-width: 820px; font-size: clamp(2.25rem, 6vw, 4.7rem); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+    .hero-lead { max-width: 770px; margin: 22px 0 0; color: #e7f3ef; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .hero-meta span { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 7px 12px; border-radius: 999px; font-size: .92rem; }
+    .notice { margin-top: -1px; padding: 18px 0; background: #e7f0ed; border-bottom: 1px solid #cad9d4; }
+    .notice p { margin: 0; font-weight: 700; color: #234a41; }
+    main { padding: 34px 0 72px; }
+    .section-title { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 34px; }
+    .summary { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 19px; box-shadow: var(--shadow); }
+    .summary b { display: block; color: var(--forest); margin-bottom: 4px; font-size: 1.05rem; }
+    .summary p { margin: 0; color: var(--muted); }
+    .toolbar { position: sticky; top: 0; z-index: 20; background: rgba(245,243,237,.94); backdrop-filter: blur(12px); border-block: 1px solid var(--line); padding: 14px 0; margin-bottom: 28px; }
+    .toolbar-inner { display: grid; gap: 12px; }
+    .search { width: 100%; min-height: 48px; border: 1px solid #bcc8c2; border-radius: 12px; background: #fff; color: var(--ink); padding: 11px 14px; outline: none; }
+    .search:focus { border-color: var(--forest-2); box-shadow: 0 0 0 3px rgba(39,107,95,.15); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+    .filter { flex: 0 0 auto; min-height: 42px; border-radius: 999px; border: 1px solid #bbc7c0; background: #fff; color: #294139; padding: 8px 14px; cursor: pointer; }
+    .filter[aria-pressed="true"] { color: #fff; background: var(--forest); border-color: var(--forest); }
+    .count { margin: 0 0 14px; color: var(--muted); font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; min-height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card-head { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+    .rank { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: var(--forest); font-weight: 800; }
+    .titlebox { flex: 1; }
+    .card h3 { margin: 0; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.018em; }
+    .area { margin: 5px 0 0; color: var(--muted); font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }
+    .tag { border-radius: 999px; padding: 4px 9px; background: #e9efec; color: #2b5147; font-size: .82rem; font-weight: 700; }
+    .tag.water { background: #e3f0f5; color: #205d73; }
+    .tag.warn { background: #f7eadb; color: var(--warning); }
+    .tag.free { background: #e7f1e8; color: var(--ok); }
+    .desc { margin: 0; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 14px; margin: 15px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+    .fact small { display: block; color: var(--muted); font-size: .78rem; }
+    .fact strong { display: block; font-size: .94rem; }
+    .status { margin: 0 0 16px; color: #43534c; font-size: .93rem; }
+    .status strong { color: var(--forest); }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 9px 13px; border-radius: 10px; text-decoration: none; font-weight: 800; border: 1px solid var(--forest); }
+    .btn.primary { color: #fff; background: var(--forest); }
+    .btn.secondary { color: var(--forest); background: transparent; }
+    .warning-panel { margin-top: 38px; border-radius: var(--radius); padding: 22px; background: #fff7eb; border: 1px solid #ebd2ae; }
+    .warning-panel h2 { color: #6f3f12; }
+    .warning-panel ul { margin: 10px 0 0; padding-inline-start: 20px; }
+    .sources { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .sources ul { padding-inline-start: 20px; }
+    .sources a { color: var(--water); }
+    .empty { display: none; text-align: center; padding: 44px 18px; border: 1px dashed #aab8b0; border-radius: var(--radius); color: var(--muted); }
+    footer { padding: 28px 0 40px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 780px) {
+      .hero { padding-top: 38px; }
+      .summary-grid, .cards { grid-template-columns: 1fr; }
+      .toolbar { top: 0; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .btn { flex: 1; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 22px, 1180px); }
+      .card { padding: 17px; }
+      .facts { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .hero { padding: 24px 0; }
+      .card, .summary { break-inside: avoid; box-shadow: none; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">מדריך משפחתי מעודכן</p>
+      <h1>טיולי טבע לשבת<br>18 ביולי 2026</h1>
+      <p class="hero-lead">מסלולים מוצלים, מים רדודים, מעיינות ופינות טבע מהשרון ועד באר שבע. כל אפשרות כוללת מגבלות, שעות, עלות, קישור למקור וניווט ישיר.</p>
+      <div class="hero-meta">
+        <span>21 מקומות</span><span>מרכז · שרון · צפון · דרום</span><span>מותאם לנייד</span><span>המידע נבדק ב־17.7.2026</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <div class="wrap"><p>המלצה קצרה: במרכז — עין חמד או תל אפק. בצפון — תל דן או המסלול הקצר בנחל שניר. ביום הזה מתחילים בפתיחה.</p></div>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <h2 class="section-title">מה חשוב לדעת לפני שבוחרים</h2>
+      <section class="summary-grid" aria-label="סיכום תנאים">
+        <article class="summary"><b>חם מאוד</b><p>כ־32°C במישור החוף, 32–33°C בירושלים, 38°C בקריית שמונה ועד 40°C בבית שאן. מדד UV מרבי: 11.</p></article>
+        <article class="summary"><b>מים אינם תמיד מים לשחייה</b><p>נכנסים רק במקומות המותרים. עין חמד: שכשוך במקומות מסומנים. מקורות הירקון ועין אפק: אין כניסה למים.</p></article>
+        <article class="summary"><b>מזמינים לפני שיוצאים</b><p>באתרי רט״ג הרישום מראש מבטיח כניסה. ללא הזמנה הכניסה תלויה במקום פנוי; עין חמד מחייבת הזמנה.</p></article>
+      </section>
+    </div>
+
+    <div class="toolbar">
+      <div class="wrap toolbar-inner">
+        <label><span style="position:absolute;clip:rect(0 0 0 0)">חיפוש מקום</span><input id="search" class="search" type="search" placeholder="חיפוש: מים רדודים, עגלות, צפון, חינם…"></label>
+        <div class="filters" aria-label="סינון לפי אזור">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">הכול</button>
+          <button class="filter" type="button" data-filter="מרכז">מרכז ושרון</button>
+          <button class="filter" type="button" data-filter="צפון">צפון</button>
+          <button class="filter" type="button" data-filter="דרום">דרום</button>
+          <button class="filter" type="button" data-filter="מים רדודים">מים רדודים</button>
+          <button class="filter" type="button" data-filter="ללא כניסה למים">בלי כניסה למים</button>
+          <button class="filter" type="button" data-filter="חינם">חינם</button>
+          <button class="filter" type="button" data-filter="נגיש">נגיש</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p id="count" class="count" aria-live="polite"></p>
+      <section id="cards" class="cards" aria-label="רשימת מקומות"></section>
+      <div id="empty" class="empty">לא נמצאו מקומות מתאימים לסינון שבחרת.</div>
+
+      <section class="warning-panel">
+        <h2 class="section-title">מקומות שלא נכנסים בהם למים כרגע</h2>
+        <p>בדיגום מ־6.7.2026 נמצאו תוצאות חריגות. עד לפרסום תוצאות תקינות ויציבות יש להימנע מכניסה למים במקומות הבאים:</p>
+        <ul>
+          <li>הירדן — מגשר יוסף עד גשר אריק</li>
+          <li>בריכת המשושים, ג׳ילבון, זאכי ויהודיה</li>
+          <li>בריכת חרוב בנחל צלמון</li>
+          <li>נחל כזיב — עין טמיר ועין חרדלית</li>
+        </ul>
+        <p><strong>מגבלות נוספות:</strong> בנחל שניר פתוחים רק המסלולים הקצר והבינוני; בבניאס המסלול התחתון סגור; בנחל עיון פתוח רק המסלול הקצר למפל התנור. בצפון נשארים על שבילים מסומנים בגלל אזהרות מוקשים ונפלים.</p>
+      </section>
+
+      <section class="sources">
+        <h2 class="section-title">מקורות ובדיקות עדכניות</h2>
+        <ul>
+          <li><a href="https://www.parks.org.il/newsflash" target="_blank" rel="noopener">מבזקי רשות הטבע והגנים</a></li>
+          <li><a href="https://www.parks.org.il/newsflash/open-closed" target="_blank" rel="noopener">מצב פתיחה וסגירה של אתרי רט״ג</a></li>
+          <li><a href="https://www.parks.org.il/newsflash/%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA-%D7%95%D7%94%D7%9E%D7%A9%D7%A8%D7%93-%D7%9C%D7%94%D7%92%D7%A0%D7%AA-%D7%94%D7%A1%D7%91%D7%99%D7%91%D7%94-%D7%9E%D7%95%D7%93%D7%99-2" target="_blank" rel="noopener">אזהרת זיהום הנחלים מ־6.7.2026</a></li>
+          <li><a href="https://www.parks.org.il/new/maim" target="_blank" rel="noopener">רט״ג: היכן מותר להיכנס למים</a></li>
+          <li><a href="https://www.parks.org.il/%D7%94%D7%96%D7%9E%D7%A0%D7%95%D7%AA-%D7%9C%D7%90%D7%AA%D7%A8%D7%99%D7%9D/" target="_blank" rel="noopener">מערכת הזמנת ביקור של רט״ג</a></li>
+          <li><a href="https://ims.gov.il/he" target="_blank" rel="noopener">השירות המטאורולוגי הישראלי</a></li>
+          <li><a href="https://www.kkl.org.il/recreation-and-tours/messages/" target="_blank" rel="noopener">הודעות ועדכונים של קק״ל</a></li>
+        </ul>
+        <p>המידע מסכם מקורות רשמיים ואתרי טיולים ישראליים. מצב שטח, איכות מים, הנחיות ביטחוניות וזמינות כרטיסים עשויים להשתנות גם בבוקר הטיול.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">נבנה כמדריך קריאה פרטי־ציבורי עבור משפחה המתכננת טיול בשבת 18.7.2026. אין באתר מעקב, טפסים או איסוף מידע.</div></footer>
+
+  <script>
+    const places = [
+      {
+        rank: 1, name: "גן לאומי עין חמד", area: "פרוזדור ירושלים", region: "מרכז", tags: ["מים רדודים","צל רב","נגיש","הזמנה חובה"],
+        desc: "הבחירה הנוחה ביותר ליום חם: עצי דולב ואלון, מדשאות, תעלות ובריכות עם זרימה מנוהלת. מותר לשכשך רק במקומות המסומנים.",
+        length: "כ־1.5 ק״מ", time: "כשעה", cost: "24 ₪ מבוגר · 10 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "הכניסה רק בהזמנה מראש; כניסה אחרונה ב־16:00.",
+        source: "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A2%D7%99%D7%9F-%D7%97%D7%9E%D7%93", nav: "https://www.google.com/maps/dir/?api=1&destination=%D7%92%D7%9F+%D7%9C%D7%90%D7%95%D7%9E%D7%99+%D7%A2%D7%99%D7%9F+%D7%97%D7%9E%D7%93"
+      },
+      {
+        rank: 2, name: "גן לאומי ירקון — תל אפק", area: "ראש העין–פתח תקווה", region: "מרכז", tags: ["מים רדודים","נגיש","פיקניק","הזמנה"],
+        desc: "שכשוכיות ייעודיות, אגם, מבצר, מדשאות ופינות צל. הרחצה באגם אסורה; העלייה למבצר וחלק מהשבילים חשופים.",
+        length: "קצר או עד 3 ק״מ", time: "שעה–שעתיים", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "נדרש רישום מראש בגלל עומס. הכרטיס תקף גם למקורות הירקון, אך נרשמים לכל מתחם בנפרד.",
+        source: "https://www.parks.org.il/reserve-park/yarkon-3", nav: "https://www.google.com/maps/dir/?api=1&destination=%D7%92%D7%9F+%D7%9C%D7%90%D7%95%D7%9E%D7%99+%D7%AA%D7%9C+%D7%90%D7%A4%D7%A7"
+      },
+      {
+        rank: 3, name: "שמורת טבע נחל תנינים", area: "בית חנניה–ג׳סר א־זרקא", region: "מרכז", tags: ["מים רדודים","משפחות","צל חלקי","הזמנה"],
+        desc: "הליכה בתוך אמת מים עתיקה. מותר להיכנס רק לאמה, לא לנחל עצמו. נעלי מים ובגדים להחלפה מומלצים.",
+        length: "2 ק״מ · 260 מ׳ במים", time: "כשעתיים", cost: "24 ₪ מבוגר · 10 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "עומק המים באמה עד 45 ס״מ. מומלץ להזמין ולהתחיל בפתיחה בגלל הצל החלקי.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D", nav: "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9E%D7%95%D7%A8%D7%AA+%D7%98%D7%91%D7%A2+%D7%A0%D7%97%D7%9C+%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D"
+      },
+      {
+        rank: 4, name: "נחל השופט", area: "רמות מנשה", region: "מרכז", tags: ["צל רב","נגיש","חינם","מים רדודים"],
+        desc: "מסלול קל ומעגלי לצד נחל, מפלון ובריכות קטנות. השביל המחודש נגיש; המים אינם אתר רחצה מוסדר.",
+        length: "קצר נגיש או 5 ק״מ", time: "שעה–3 שעות", cost: "חינם", hours: "שטח פתוח",
+        status: "לא נמצאה הודעת סגירה ייעודית. להישאר בפלגים רדודים בלבד ולהגיע מוקדם.",
+        source: "https://www.kkl.org.il/travel/shavuot2026_events", nav: "https://www.google.com/maps/search/?api=1&query=Nahal+HaShofet+Israel"
+      },
+      {
+        rank: 5, name: "עין צור — רמת הנדיב", area: "זכרון יעקב", region: "מרכז", tags: ["מים רדודים","חינם","צל חלקי","משפחות"],
+        desc: "מסלול מעגלי אל נקבת עין צור, בית מרחץ ובריכה קטנה המתאימה לשכשוך. הבריכה האקולוגית הגדולה אינה מיועדת לרחצה.",
+        length: "2.5 ק״מ", time: "כשעה וחצי", cost: "כניסה חינם · חניה בתשלום", hours: "שבת 08:00–שקיעה",
+        status: "קל ומתאים לכל הגילים, אך אינו מתאים לעגלות. חלקים מהדרך חשופים.",
+        source: "https://www.ramat-hanadiv.org.il/routs/%D7%A9%D7%91%D7%99%D7%9C-%D7%94%D7%9E%D7%A2%D7%99%D7%99%D7%9F/", nav: "https://www.google.com/maps/search/?api=1&query=Ramat+Hanadiv+Israel"
+      },
+      {
+        rank: 6, name: "עין אביאל", area: "ליד אביאל, נחל תנינים עליון", region: "מרכז", tags: ["מים רדודים","חינם","לא מוסדר","ילדים"],
+        desc: "הליכה קצרה במים, מפלון בתוך קנים ובריכה קטנה ורדודה מאוד. מקום טבע לא מוסדר וללא פיקוח קבוע.",
+        length: "מסלולון קצר", time: "כחצי שעה", cost: "חינם", hours: "שטח פתוח",
+        status: "אין דיגום מים או ניהול קהל קבוע. עלול להיות עמוס; אין לחסום דרכים חקלאיות.",
+        source: "https://www.tiuli.com/points-of-interest/551/%D7%A2%D7%99%D7%9F-%D7%90%D7%91%D7%99%D7%90%D7%9C", nav: "https://www.google.com/maps/search/?api=1&query=Ein+Aviel+Israel"
+      },
+      {
+        rank: 7, name: "מקורות הירקון", area: "הוד השרון–פתח תקווה", region: "מרכז", tags: ["ללא כניסה למים","צל","נגיש","הזמנה"],
+        desc: "שביל מישורי לצד הנחל, צמחיית גדות ופינות פיקניק. מתאים לטיול רגוע ליד מים, אך הכניסה למים אסורה לחלוטין.",
+        length: "קצר או 3 ק״מ הלוך־חזור", time: "שעה–שעתיים", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "רישום מראש. המסלול לכיוון בריכת הנופרים נעשה חשוף יותר.",
+        source: "https://www.parks.org.il/reserve-park/yarkon-2", nav: "https://www.google.com/maps/dir/?api=1&destination=%D7%92%D7%9F+%D7%9C%D7%90%D7%95%D7%9E%D7%99+%D7%9E%D7%A7%D7%95%D7%A8%D7%95%D7%AA+%D7%94%D7%99%D7%A8%D7%A7%D7%95%D7%9F"
+      },
+      {
+        rank: 8, name: "נחל אלכסנדר וגשר הצבים", area: "עמק חפר", region: "מרכז", tags: ["ללא כניסה למים","נגיש","חינם","צל חלקי"],
+        desc: "שביל סלול לצד הנחל, חורשת אקליפטוסים, מתקני משחק ותצפית בצבים רכים. אין לגעת בצבים או להאכילם.",
+        length: "750 מ׳ או הארכה", time: "שעה–שעתיים", cost: "חינם", hours: "פארק פתוח",
+        status: "אינו מסלול מים ואין להיכנס לנחל. הסדרי חניה ושעות שער לא אומתו נקודתית.",
+        source: "https://www.kkl.org.il/travel/trips/1951", nav: "https://www.waze.com/live-map/directions?to=ll.32.38648%2C34.89144"
+      },
+      {
+        rank: 9, name: "הגן הבוטני היערני אילנות", area: "לב השרון", region: "מרכז", tags: ["ללא כניסה למים","נגיש","חינם","צל"],
+        desc: "יער־גן עם מגוון עצים, מבוך, ספסלים ושביל מישורי. פתרון גמיש ומוצל אם אין מקום באתרי המים.",
+        length: "עד 4 ק״מ", time: "שעה–שעתיים", cost: "חינם", hours: "שבת 08:00–19:00",
+        status: "ללא תיאום. השירותים פתוחים 09:00–16:00; מרכז המבקרים פועל בנפרד.",
+        source: "https://www.kkl.org.il/travel/ilanot_forest_and_arboretum", nav: "https://www.google.com/maps/search/?api=1&query=Ilanot+Forest+Israel"
+      },
+      {
+        rank: 10, name: "סטף", area: "הרי ירושלים", region: "מרכז", tags: ["מעיינות","חינם","צל חלקי","משפחות"],
+        desc: "טרסות, חורש, עין סטף ועין ביכורה. מסלול טבע והיסטוריה עם מים זורמים, אך אינו אתר רחצה מוסדר.",
+        length: "0.5 ק״מ קצר או 2.5 ק״מ", time: "חצי שעה–3 שעות", cost: "חינם", hours: "07:00–16:00 לפי הפרסום",
+        status: "המסלול הקצר מתאים למשפחות. להתחיל מוקדם ולהימנע מהמסלול הארוך בחום.",
+        source: "https://www.kkl.org.il/travel/trips/sataf", nav: "https://www.google.com/maps/search/?api=1&query=Sataf+Israel"
+      },
+      {
+        rank: 11, name: "שמורת טבע תל דן", area: "אצבע הגליל", region: "צפון", tags: ["מים רדודים","צל רב","נגיש","הזמנה"],
+        desc: "הבחירה המועדפת בצפון: מסלול מוצל בין פלגי הדן, שביל צף ובריכת שכשוך ייעודית.",
+        length: "קצר או כ־2 ק״מ", time: "שעה–שעתיים", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "מאומת פתוח. שכשוך רק בבריכה המיועדת; אין לסטות מהשבילים בגלל אזהרות מוקשים.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%AA%D7%9C-%D7%93%D7%9F", nav: "https://www.google.com/maps/search/?api=1&query=Tel+Dan+Nature+Reserve"
+      },
+      {
+        rank: 12, name: "נחל שניר — המסלול הקצר", area: "הגליל העליון", region: "צפון", tags: ["מים רדודים","צל רב","משפחות","הזמנה"],
+        desc: "צמחיית גדות, בריכת שכשוך ופארק חושים. לילדים קטנים בוחרים במסלול הקצר בלבד.",
+        length: "קצר או בינוני", time: "חצי שעה–שעתיים", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "פתוחים רק המסלולים הקצר והבינוני. בחלקים הרטובים המים עשויים להגיע עד מותני מבוגר.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%A9%D7%A0%D7%99%D7%A8-%D7%97%D7%A6%D7%91%D7%90%D7%A0%D7%99", nav: "https://www.google.com/maps/search/?api=1&query=Snir+Stream+Nature+Reserve"
+      },
+      {
+        rank: 13, name: "הבניאס — המפל והשביל התלוי", area: "צפון הגולן", region: "צפון", tags: ["ללא כניסה למים","צל","משפחות","הזמנה"],
+        desc: "קניון מוצל וקריר יחסית, זרימה חזקה ושביל תלוי. אין כניסה למים ויש מדרגות.",
+        length: "כ־1.5 ק״מ", time: "45–60 דקות", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "המתחמים המוסדרים פתוחים; מסלול הבניאס התחתון סגור. לא מתאים לעגלות.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%97%D7%A8%D7%9E%D7%95%D7%9F-%D7%91%D7%A0%D7%99%D7%90%D7%A1", nav: "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9E%D7%95%D7%A8%D7%AA+%D7%98%D7%91%D7%A2+%D7%94%D7%91%D7%A0%D7%99%D7%90%D7%A1+%D7%94%D7%9E%D7%A4%D7%9C+%D7%95%D7%94%D7%A9%D7%91%D7%99%D7%9C+%D7%94%D7%AA%D7%9C%D7%95%D7%99"
+      },
+      {
+        rank: 14, name: "נחל עיון — מפל התנור", area: "מטולה", region: "צפון", tags: ["ללא כניסה למים","נגיש","קצר","הזמנה"],
+        desc: "ביקור קצר לתצפית על מפל התנור, עם פינות פיקניק מוצלות. אין לבנות על כניסה למים.",
+        length: "כ־500 מטר", time: "30–60 דקות", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "פתוח רק המסלול הקצר מהחניון הדרומי למפל; המסלול המלא סגור.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%A2%D7%99%D7%95%D7%9F-%D7%94%D7%AA%D7%A0%D7%95%D7%A8", nav: "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9E%D7%95%D7%A8%D7%AA+%D7%98%D7%91%D7%A2+%D7%A0%D7%97%D7%9C+%D7%A2%D7%99%D7%95%D7%9F+%D7%9E%D7%A4%D7%9C+%D7%94%D7%AA%D7%A0%D7%95%D7%A8"
+      },
+      {
+        rank: 15, name: "עין תינה", area: "מורדות הגולן המערביים", region: "צפון", tags: ["מים רדודים","חינם","צל חלקי","לא נגיש"],
+        desc: "הליכה בפלג ובצל עצי תאנה. העלייה הרטובה נעשית על סלעי בזלת חלקלקים.",
+        length: "כ־1.5 ק״מ", time: "שעה–שעתיים", cost: "חינם", hours: "שמורה פתוחה",
+        status: "לא נמצאה הודעת סגירה או זיהום נקודתית. לא מתאים לעגלות; נדרשות נעליים סגורות למים.",
+        source: "https://www.parks.org.il/trip/ein-tina", nav: "https://www.google.com/maps/search/?api=1&query=%D7%97%D7%A0%D7%99%D7%95%D7%9F+%D7%A2%D7%99%D7%9F+%D7%AA%D7%99%D7%A0%D7%94"
+      },
+      {
+        rank: 16, name: "שמורת טבע מג׳רסה", area: "בקעת בית צידה", region: "צפון", tags: ["מים עמוקים","צל חלקי","שחייה","הזמנה"],
+        desc: "מסלול רטוב בתוך צמחייה, עם יציאות ביניים ומסלול יבש נגיש. תחילת המסלול רדודה; בהמשך המים מעמיקים.",
+        length: "כ־1 ק״מ", time: "כשעה", cost: "31 ₪ מבוגר · 16 ₪ ילד", hours: "שבת 08:00–17:00",
+        status: "עלול לחייב שחייה ולכן אינו מתאים כמים רדודים בלבד. הזאכי הסמוך באזהרת זיהום — לא להיכנס אליו.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%94%D7%98%D7%91%D7%A2-%D7%9E%D7%92%D7%A8%D7%A1%D7%94-%D7%94%D7%91%D7%98%D7%99%D7%97%D7%94-%D7%91%D7%A7%D7%A2%D7%AA-%D7%91%D7%99%D7%AA-%D7%A6%D7%99%D7%99", nav: "https://www.google.com/maps/search/?api=1&query=Majrase+Nature+Reserve"
+      },
+      {
+        rank: 17, name: "גן לאומי חורשת טל", area: "הגליל העליון", region: "צפון", tags: ["מים רדודים","בריכה","נגיש","הזמנה"],
+        desc: "חורשת אלונים, מדשאות, בריכות שכשוך ובריכה עמוקה. מתאים ליום בילוי במים יותר מאשר למסלול הליכה.",
+        length: "בילוי באתר", time: "שעתיים–יום", cost: "46 ₪ מבוגר · 27 ₪ ילד", hours: "שעות רט״ג",
+        status: "פתוח; בפרסומי רט״ג הופיעה הודעה שרק 2 מתוך 4 שכשוכיות פעילות בגלל ספיקה נמוכה — לבדוק בבוקר.",
+        source: "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%97%D7%95%D7%A8%D7%A9%D7%AA-%D7%98%D7%9C", nav: "https://www.google.com/maps/search/?api=1&query=Hurshat+Tal+National+Park"
+      },
+      {
+        rank: 18, name: "השביל הרטוב — עין שוקק", area: "פארק המעיינות", region: "צפון", tags: ["מים רדודים","חינם","ילדים","חום קיצוני"],
+        desc: "מקטע קצר במים בעומק כ־30 ס״מ בין עין שוקק לבריכת הטחנה. אחד המסלולים הטובים לילדים, אך העמק חם מאוד.",
+        length: "כ־300 מטר במים", time: "30–60 דקות", cost: "כניסה רגלית חינם", hours: "שעות שירות משתנות",
+        status: "צפויות כ־40°C בבית שאן. מתאים רק בהגעה מוקדמת ובשהייה במקטע הרטוב והמוצל.",
+        source: "https://www.tiuli.com/points-of-interest/601/%D7%94%D7%A9%D7%91%D7%99%D7%9C-%D7%94%D7%A8%D7%98%D7%95%D7%91-%D7%91%D7%A4%D7%90%D7%A8%D7%A7-%D7%94%D7%9E%D7%A2%D7%99%D7%99%D7%A0%D7%95%D7%AA-%D7%9E%D7%A2%D7%99%D7%9F-%D7%A9%D7%95%D7%A7%D7%A7-%D7%9C%D7%91%D7%A8%D7%99%D7%9B%D7%AA-%D7%94%D7%98%D7%97%D7%A0%D7%94", nav: "https://www.google.com/maps/search/?api=1&query=Park+Hamaayanot+Israel"
+      },
+      {
+        rank: 19, name: "גן השלושה — הסחנה", area: "עמק המעיינות", region: "צפון", tags: ["מים עמוקים","בריכה","נגיש","הזמנה"],
+        desc: "בריכות טבעיות, מפלים, דשא וצל. יום רחצה בטבע, לא מסלול מים רדודים.",
+        length: "בילוי באתר", time: "שעתיים–יום", cost: "בתשלום", hours: "שבת 08:00–17:00",
+        status: "חלק מהבריכות עמוקות. צפויות כ־40°C מחוץ למים; להזמין ולהישאר באזורים מוצלים.",
+        source: "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%92%D7%9F-%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%94-%D7%94%D7%A1%D7%97%D7%A0%D7%94", nav: "https://www.google.com/maps/search/?api=1&query=Gan+Hashlosha+National+Park"
+      },
+      {
+        rank: 20, name: "שמורת טבע עין אפק", area: "ליד קריית ביאליק", region: "צפון", tags: ["ללא כניסה למים","נגיש","צל חלקי","הזמנה"],
+        desc: "ביצות, אגמים, גשר צף, טחנת קמח ופיקניק מוצל. מסלול קצר לצפרות ולטבע, בלי כניסה למים.",
+        length: "מסלול קצר", time: "שעה–שעתיים", cost: "24 ₪ מבוגר · 10 ₪ ילד", hours: "שעות רט״ג",
+        status: "רישום מראש מומלץ. מתאים לילדים ולעגלות בחלקים המונגשים.",
+        source: "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%90%D7%A4%D7%A7", nav: "https://www.google.com/maps/search/?api=1&query=Ein+Afek+Nature+Reserve"
+      },
+      {
+        rank: 21, name: "גן לאומי הבשור — פארק אשכול", area: "הנגב המערבי, צפונית לבאר שבע", region: "דרום", tags: ["מים רדודים","צל","פיקניק","הזמנה"],
+        desc: "מדשאות, עצים, מעיין ובריכות שכשוך רדודות לקטנטנים. האפשרות הדרומית המתאימה ביותר לבקשה.",
+        length: "בילוי באתר", time: "שעתיים–יום", cost: "בתשלום", hours: "שעות רט״ג",
+        status: "יש לבדוק בבוקר הנחיות ביטחוניות וזמינות נקודתית בגלל המיקום בנגב המערבי.",
+        source: "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%94%D7%91%D7%A9%D7%95%D7%A8-%D7%A4%D7%90%D7%A8%D7%A7-%D7%90%D7%A9%D7%9B%D7%95%D7%9C", nav: "https://www.google.com/maps/search/?api=1&query=Eshkol+Park+Israel"
+      }
+    ];
+
+    const cards = document.getElementById('cards');
+    const search = document.getElementById('search');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    const buttons = [...document.querySelectorAll('.filter')];
+    let activeFilter = 'all';
+
+    function tagClass(tag) {
+      if (tag.includes('מים') || tag.includes('בריכה') || tag.includes('מעיינות') || tag.includes('שחייה')) return 'water';
+      if (tag.includes('חום') || tag.includes('לא מוסדר') || tag.includes('לא נגיש')) return 'warn';
+      if (tag === 'חינם') return 'free';
+      return '';
+    }
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const shown = places.filter(p => {
+        const blob = [p.name,p.area,p.region,p.desc,p.status,...p.tags].join(' ').toLowerCase();
+        const filterMatch = activeFilter === 'all' || p.region === activeFilter || p.tags.includes(activeFilter);
+        return filterMatch && (!term || blob.includes(term));
+      });
+
+      cards.innerHTML = shown.map(p => `
+        <article class="card">
+          <div class="card-head">
+            <div class="titlebox"><h3>${p.name}</h3><p class="area">${p.area}</p></div>
+            <span class="rank" aria-label="דירוג ${p.rank}">${p.rank}</span>
+          </div>
+          <div class="tags">${p.tags.map(t => `<span class="tag ${tagClass(t)}">${t}</span>`).join('')}</div>
+          <p class="desc">${p.desc}</p>
+          <div class="facts">
+            <div class="fact"><small>אורך</small><strong>${p.length}</strong></div>
+            <div class="fact"><small>משך</small><strong>${p.time}</strong></div>
+            <div class="fact"><small>עלות</small><strong>${p.cost}</strong></div>
+            <div class="fact"><small>שעות</small><strong>${p.hours}</strong></div>
+          </div>
+          <p class="status"><strong>למחר:</strong> ${p.status}</p>
+          <div class="links">
+            <a class="btn primary" href="${p.nav}" target="_blank" rel="noopener">ניווט</a>
+            <a class="btn secondary" href="${p.source}" target="_blank" rel="noopener">מידע ומקור</a>
+          </div>
+        </article>`).join('');
+
+      count.textContent = `${shown.length} מקומות מוצגים`;
+      empty.style.display = shown.length ? 'none' : 'block';
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    }));
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
